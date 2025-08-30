@@ -1,5 +1,6 @@
 from base import *
 
+import os
 import content
 import scraper
 import releases
@@ -225,18 +226,21 @@ def options():
         option('Ignored Media', current_module, 'ignored'),
         option('Scraper', current_module, 'scrape'),
     ]
-    ui_cls('Options/',update=update_available())
-    for index, option_ in enumerate(list):
-        print(str(index + 1) + ') ' + option_.name)
-    print()
-    print('Type exit to quit.')
-    print()
-    choice = input('Choose an action: ')
-    if choice == 'exit':
-        exit()
-    for index, option_ in enumerate(list):
-        if choice == str(index + 1):
-            option_.input()
+    if os.environ.get("PLEX_DEBRID_RUN", "false") == "true":
+        list[0].input()
+    else:
+        ui_cls('Options/',update=update_available())
+        for index, option_ in enumerate(list):
+            print(str(index + 1) + ') ' + option_.name)
+        print()
+        print('Type exit to quit.')
+        print()
+        choice = input('Choose an action: ')
+        if choice == 'exit':
+            exit()
+        for index, option_ in enumerate(list):
+            if choice == str(index + 1):
+                option_.input()
     options()
 
 def setup():
